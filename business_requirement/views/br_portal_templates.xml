@@ -141,10 +141,9 @@
                     </div>
                 </div>
             </div>
-            <div class="mt-4">
-                <h4>
-                    <strong>Message and communication history</strong>
-                </h4>
+            <hr />
+            <div id="br_chat" data-anchor="true">
+                <h3>Message and communication history</h3>
                 <t
                     t-call="portal.message_thread"
                     object="br"
