@@ -2,12 +2,14 @@
 <odoo noupdate="1">
     <record id="portal_business_requirements" model="portal.entry">
         <field name="name">Business Requirements</field>
-        <field name="description">Follow up the requirements of your projects</field>
+        <field
+            name="description"
+        >Follow the status of your business requirements</field>
         <field name="url">/my/business_requirements</field>
         <field
             name="image"
             type="bytes"
-            file="business_requirement/static/img/requirements.svg"
+            file="business_requirement/static/src/img/business_requirements.svg"
         />
         <field name="placeholder_count">business_requirement_count</field>
         <field name="category">service_category</field>
