@@ -48,11 +48,11 @@ class CustomerPortal(CustomerPortal):
 
         searchbar_sortings = {
             "date": {"label": request.env._("Date"), "order": "date desc"},
-            "sequence": {"label": request.env._("Sequence"), "order": "sequence"},
+            "name": {"label": request.env._("Reference"), "order": "name desc"},
         }
         # default sortby br
         if not sortby:
-            sortby = "sequence"
+            sortby = "date"
         sort_br = searchbar_sortings[sortby]["order"]
 
         domain = self._prepare_br_base_domain()
