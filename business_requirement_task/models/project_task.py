@@ -1,7 +1,7 @@
 # Copyright 2026 Jarsa Sistemas
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 
 class ProjectTask(models.Model):
@@ -9,7 +9,6 @@ class ProjectTask(models.Model):
 
     business_requirement_id = fields.Many2one(
         comodel_name="business.requirement",
-        string="Business Requirement",
         ondelete="restrict",
         index=True,
         tracking=True,
@@ -26,15 +25,13 @@ class ProjectTask(models.Model):
         elif self.project_id != br_project:
             return {
                 "warning": {
-                    "title": _("Different projects"),
-                    "message": _(
+                    "title": self.env._("Different projects"),
+                    "message": self.env._(
                         "The task project (%(task_project)s) is not the project "
-                        "of the business requirement (%(br_project)s)."
-                    )
-                    % {
-                        "task_project": self.project_id.display_name,
-                        "br_project": br_project.display_name,
-                    },
+                        "of the business requirement (%(br_project)s).",
+                        task_project=self.project_id.display_name,
+                        br_project=br_project.display_name,
+                    ),
                 }
             }
         return None

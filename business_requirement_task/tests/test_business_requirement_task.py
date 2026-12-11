@@ -117,5 +117,10 @@ class TestBusinessRequirementTask(common.TransactionCase):
         # ...but not the linked tasks: the project is not portal-visible.
         with self.assertRaises(AccessError):
             self.task_open.with_user(portal_user).read(["name", "allocated_hours"])
-        with self.assertRaises(AccessError):
-            br_as_portal.task_ids.with_user(portal_user).read(["name"])
+        # The task counters/hours are restricted to project users.
+        for fname in ("task_count", "open_task_count", "allocated_hours_total"):
+            self.assertFalse(
+                br_as_portal.has_field_access(br_as_portal._fields[fname], "read")
+            )
+        # In 20.0 the one2many is filtered by the comodel access: no task leaks.
+        self.assertFalse(br_as_portal.task_ids)
