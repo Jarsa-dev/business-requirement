@@ -21,7 +21,7 @@
                     class="oe_stat_button"
                     name="action_view_tasks"
                     type="object"
-                    icon="fa-tasks"
+                    icon="task"
                     groups="project.group_project_user"
                 >
                     <field name="task_count" string="Tasks" widget="statinfo" />
@@ -36,7 +36,7 @@
         </field>
     </record>
     <record id="view_business_requirement_tree" model="ir.ui.view">
-        <field name="name">business.requirement.tree - tasks</field>
+        <field name="name">business.requirement.list - tasks</field>
         <field name="model">business.requirement</field>
         <field
             name="inherit_id"
@@ -44,7 +44,11 @@
         />
         <field name="arch" type="xml">
             <field name="state" position="before">
-                <field name="task_count" optional="hide" />
+                <field
+                    name="task_count"
+                    optional="hide"
+                    groups="project.group_project_user"
+                />
             </field>
         </field>
     </record>

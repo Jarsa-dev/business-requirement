@@ -11,7 +11,6 @@ class BusinessRequirement(models.Model):
 
     project_id = fields.Many2one(
         comodel_name="project.project",
-        string="Project",
         help="Project where the tasks of this requirement are executed.",
     )
     task_ids = fields.One2many(
@@ -19,11 +18,16 @@ class BusinessRequirement(models.Model):
         inverse_name="business_requirement_id",
         string="Tasks",
     )
-    task_count = fields.Integer(compute="_compute_task_count")
-    open_task_count = fields.Integer(compute="_compute_task_count")
+    task_count = fields.Integer(
+        compute="_compute_task_count", groups="project.group_project_user"
+    )
+    open_task_count = fields.Integer(
+        compute="_compute_task_count", groups="project.group_project_user"
+    )
     allocated_hours_total = fields.Float(
         string="Allocated Hours",
         compute="_compute_allocated_hours_total",
+        groups="project.group_project_user",
         help="Sum of the allocated hours of all the tasks of this requirement.",
     )
 

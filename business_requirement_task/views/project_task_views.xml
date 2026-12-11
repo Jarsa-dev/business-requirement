@@ -35,7 +35,7 @@
                     groups="business_requirement.group_business_requirement_user"
                 />
             </filter>
-            <filter name="customer" position="after">
+            <filter name="stage" position="after">
                 <filter
                     string="Business Requirement"
                     name="group_by_business_requirement"
