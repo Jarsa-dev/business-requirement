@@ -164,7 +164,7 @@ class BusinessRequirement(models.Model):
         for br in self:
             br.display_name = f"[{br.name}] {br.description}"
 
-    def message_post(self, **kwargs):
+    def message_post(self, *, subject=None, **kwargs):
         context = self.env.context
         if context.get("default_model") == "business.requirement" and context.get(
             "default_res_id"
@@ -172,10 +172,10 @@ class BusinessRequirement(models.Model):
             br_rec = self.env[context["default_model"]].browse(
                 context["default_res_id"]
             )
-            kwargs["subject"] = f"Re: {br_rec.name}-{br_rec.description}"
+            subject = f"Re: {br_rec.name}-{br_rec.description}"
         return super(
             BusinessRequirement, self.with_context(mail_create_nosubscribe=True)
-        ).message_post(**kwargs)
+        ).message_post(subject=subject, **kwargs)
 
     def get_portal_confirmation_action(self):
         return (
