@@ -13,7 +13,7 @@ class BusinessRequirement(models.Model):
     _order = "name desc"
     _rec_names_search = ["name", "description"]  # noqa: RUF012
 
-    name = fields.Char(copy=False)
+    name = fields.Char(readonly=True, copy=False)
     description = fields.Char(required=True)
     business_requirement = fields.Html(string="Customer Story")
     scenario = fields.Html()
