@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo noupdate="1">
+    <record id="portal_business_requirements" model="portal.entry">
+        <field name="name">Business Requirements</field>
+        <field
+            name="description"
+        >Follow the status of your business requirements</field>
+        <field name="url">/my/business_requirements</field>
+        <field
+            name="image"
+            type="bytes"
+            file="business_requirement/static/src/img/business_requirements.svg"
+        />
+        <field name="placeholder_count">business_requirement_count</field>
+        <field name="category">service_category</field>
+        <field name="sequence" eval="95" />
+    </record>
+</odoo>
