@@ -184,11 +184,12 @@
             <kanban default_group_by="state">
                 <templates>
                     <t t-name="card">
-                        <div class="fw-bold fs-5">
-                            [<field name="name" />] <field name="description" />
+                        <div class="text-center">
+                            <strong>[<field name="name" />]
+                                <field name="description" /></strong>
                         </div>
                         <field name="category_ids" widget="many2many_tags" />
-                        <footer class="pt-1 mt-0">
+                        <footer class="pt-1 mt-0" groups="base.group_user">
                             <div class="d-flex mt-auto">
                                 <field name="priority" widget="priority" class="me-2" />
                                 <field name="kanban_state" widget="state_selection" />
@@ -196,7 +197,6 @@
                             <field
                                 name="responsible_user_id"
                                 widget="many2one_avatar_user"
-                                groups="base.group_user"
                                 class="ms-auto"
                             />
                         </footer>
