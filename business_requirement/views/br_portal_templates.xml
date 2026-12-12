@@ -101,29 +101,43 @@
                     >
                         <div t-if="br.responsible_user_id" class="col-12 col-md-6 pb-2">
                             <strong>Assigned to</strong>
-                            <t
-                                t-call="portal.portal_my_contact"
-                                _contact_avatar="image_data_uri(br.responsible_user_id.avatar_128)"
-                                _contact_name="br.responsible_user_id.name"
-                            >
-                                <div
-                                    t-field="br.responsible_user_id"
-                                    t-options='{"widget": "contact", "fields": ["email", "phone"]}'
-                                />
-                            </t>
+                            <div class="row mt-1">
+                                <div class="col flex-grow-0 pe-3">
+                                    <img
+                                        class="rounded-circle object-fit-cover"
+                                        width="48"
+                                        height="48"
+                                        t-att-src="image_data_uri(br.responsible_user_id.avatar_128)"
+                                        alt="Contact"
+                                    />
+                                </div>
+                                <div class="col ps-md-0">
+                                    <div
+                                        t-field="br.responsible_user_id"
+                                        t-options='{"widget": "contact", "fields": ["name", "email", "phone"]}'
+                                    />
+                                </div>
+                            </div>
                         </div>
                         <div t-if="br.partner_id" class="col-12 col-md-6 pb-2">
                             <strong>Requested by</strong>
-                            <t
-                                t-call="portal.portal_my_contact"
-                                _contact_avatar="image_data_uri(br.partner_id.avatar_128)"
-                                _contact_name="br.partner_id.name"
-                            >
-                                <div
-                                    t-field="br.partner_id"
-                                    t-options='{"widget": "contact", "fields": ["email", "phone"]}'
-                                />
-                            </t>
+                            <div class="row mt-1">
+                                <div class="col flex-grow-0 pe-3">
+                                    <img
+                                        class="rounded-circle object-fit-cover"
+                                        width="48"
+                                        height="48"
+                                        t-att-src="image_data_uri(br.partner_id.avatar_128)"
+                                        alt="Stakeholder"
+                                    />
+                                </div>
+                                <div class="col ps-md-0">
+                                    <div
+                                        t-field="br.partner_id"
+                                        t-options='{"widget": "contact", "fields": ["name", "email", "phone"]}'
+                                    />
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div t-if="br.description" class="row">
