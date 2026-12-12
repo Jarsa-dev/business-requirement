@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 00:02+0000\n"
+"POT-Creation-Date: 2026-12-12 00:21+0000\n"
 "PO-Revision-Date: 2026-09-04 17:57+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -133,6 +133,10 @@ msgid ""
 "- `Binhex <https://binhex.cloud>`__:\n"
 "\n"
 "  - Zuzanna Elzbieta Szalaty Szalaty\n"
+"\n"
+"- `Jarsa <https://www.jarsa.com>`__:\n"
+"\n"
+"  - Alan Ramos\n"
 "\n"
 "Other credits\n"
 "-------------\n"
@@ -326,9 +330,19 @@ msgid "Business Requirement Document"
 msgstr "Documento de requisito de negocio"
 
 #. module: business_requirement
+#: model:res.groups,name:business_requirement.group_business_requirement_manager
+msgid "Business Requirement Manager"
+msgstr "Administrador de requerimientos de negocio"
+
+#. module: business_requirement
 #: model:ir.actions.report,name:business_requirement.business_requirement_report
 msgid "Business Requirement Report"
 msgstr "Informes de Requisitos de Negocio"
+
+#. module: business_requirement
+#: model:res.groups,name:business_requirement.group_business_requirement_user
+msgid "Business Requirement User"
+msgstr "Usuario de requerimientos de negocio"
 
 #. module: business_requirement
 #: model:portal.entry,name:business_requirement.portal_business_requirements
@@ -389,6 +403,11 @@ msgstr "Confirmado"
 #: model:ir.model.fields,field_description:business_requirement.field_business_requirement__confirmed_user_id
 msgid "Confirmed by"
 msgstr "Confirmado por"
+
+#. module: business_requirement
+#: model_terms:ir.ui.view,arch_db:business_requirement.portal_br_page
+msgid "Contact"
+msgstr "Contacto"
 
 #. module: business_requirement
 #: model:ir.model.fields,field_description:business_requirement.field_business_requirement__create_uid
@@ -574,11 +593,6 @@ msgid ""
 msgstr ""
 "Gestione los requerimientos de negocio (historias, escenarios, brechas y "
 "casos de prueba) de sus clientes"
-
-#. module: business_requirement
-#: model:res.groups,name:business_requirement.group_business_requirement_manager
-msgid "Manager"
-msgstr "Administrador"
 
 #. module: business_requirement
 #: model:ir.model.fields,help:business_requirement.field_business_requirement__activity_type_icon
@@ -771,6 +785,7 @@ msgstr "Origen"
 
 #. module: business_requirement
 #: model:ir.model.fields,field_description:business_requirement.field_business_requirement__partner_id
+#: model_terms:ir.ui.view,arch_db:business_requirement.portal_br_page
 #: model_terms:ir.ui.view,arch_db:business_requirement.view_business_requirement_search
 msgid "Stakeholder"
 msgstr "Interesado"
@@ -859,11 +874,6 @@ msgstr "Tipo (o clase) de actividad excepcional registrada."
 #: model_terms:ir.ui.view,arch_db:business_requirement.view_business_requirement_search
 msgid "Unread Messages"
 msgstr "Mensajes sin leer"
-
-#. module: business_requirement
-#: model:res.groups,name:business_requirement.group_business_requirement_user
-msgid "User"
-msgstr "Usuario"
 
 #. module: business_requirement
 #: model_terms:ir.ui.view,arch_db:business_requirement.layout_br_report_header
