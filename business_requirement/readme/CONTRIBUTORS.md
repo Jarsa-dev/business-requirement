@@ -11,3 +11,5 @@
   - Víctor Martínez
 - [Binhex](https://binhex.cloud):
   - Zuzanna Elzbieta Szalaty Szalaty
+- [Jarsa](https://www.jarsa.com):
+  - Alan Ramos

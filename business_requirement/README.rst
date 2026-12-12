@@ -113,6 +113,10 @@ Contributors
 
   - Zuzanna Elzbieta Szalaty Szalaty
 
+- `Jarsa <https://www.jarsa.com>`__:
+
+  - Alan Ramos
+
 Other credits
 -------------
 
